@@ -1,4 +1,9 @@
 .app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   padding: 0.75rem 1rem;
   background: #0b4f6c;
   color: #ffffff;
@@ -9,8 +14,31 @@
   font-size: 1.25rem;
 }
 
+.sesion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sesion label {
+  font-weight: 700;
+}
+
+.sesion select {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  border-radius: 0.25rem;
+  border: 2px solid #ffffff;
+}
+
+.sesion select:focus-visible {
+  outline-color: #ffffff;
+}
+
 .app-main {
   padding: 1rem;
-  max-width: 40rem;
+  max-width: 64rem;
   margin: 0 auto;
 }

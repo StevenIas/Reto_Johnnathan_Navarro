@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.ResponseCompression;
 using Usogarzas.Api.Common.Configuracion;
 using Usogarzas.Api.Common.Errors;
 using Usogarzas.Api.Common.Sesion;
@@ -18,6 +19,14 @@ public static class CommonServiceCollectionExtensions
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.Configure<ApiBehaviorOptions>(options =>
             options.InvalidModelStateResponseFactory = ModelStateErrores.CrearRespuesta);
+
+        // Datos prepago en 3G: Brotli/Gzip reducen el JSON de disponibilidad (24 franjas muy repetitivas).
+        // Las respuestas no reflejan secretos de la petición, así que habilitarla en HTTPS no expone a BREACH.
+        services.AddResponseCompression(options =>
+        {
+            options.EnableForHttps = true;
+            options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Append("application/problem+json");
+        });
 
         services.AddHttpContextAccessor();
         services.AddScoped<ISesionUsuario, SesionDesdeEncabezado>();

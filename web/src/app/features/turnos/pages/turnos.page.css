@@ -1,0 +1,150 @@
+/* Celular (360 px, texto al 200 %): una columna. Tablet: disponibilidad a la derecha. */
+.pantalla {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-areas: 'seleccion' 'disponibilidad' 'turno' 'resultado';
+}
+
+.seleccion { grid-area: seleccion; }
+.disponibilidad { grid-area: disponibilidad; }
+.turno { grid-area: turno; }
+.resultado { grid-area: resultado; }
+
+@media (min-width: 48rem) {
+  .pantalla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'seleccion disponibilidad' 'turno disponibilidad' 'resultado disponibilidad';
+    align-items: start;
+  }
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+select,
+input[type='number'] {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: #ffffff;
+  border: 2px solid #4d4d4d;
+  border-radius: 0.25rem;
+}
+
+[aria-invalid='true'] {
+  border-color: #a10000;
+}
+
+.dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.dias legend {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.dia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid #4d4d4d;
+  border-radius: 0.25rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.dia:has(input:checked) {
+  background: #0b4f6c;
+  border-color: #0b4f6c;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dia input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+.error {
+  color: #a10000;
+  font-weight: 700;
+  margin: 0;
+}
+
+.error::before {
+  content: '⚠ ';
+}
+
+.advertencia {
+  border-left: 4px solid #8a5a00;
+  background: #fff6e0;
+  padding: 0.5rem;
+}
+
+.ayuda,
+.vacio {
+  color: #4d4d4d;
+}
+
+.volumen {
+  margin-top: 0;
+}
+
+.mis-turnos {
+  padding-left: 1.25rem;
+}
+
+.principal {
+  min-height: 3rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: #0b4f6c;
+  border: 0;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.principal:disabled {
+  background: #6b6b6b;
+  cursor: not-allowed;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

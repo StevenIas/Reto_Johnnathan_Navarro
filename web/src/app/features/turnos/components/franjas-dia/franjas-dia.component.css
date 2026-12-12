@@ -1,0 +1,47 @@
+.tabla-contenedor {
+  max-height: 24rem;
+  overflow-y: auto;
+  border: 1px solid #6b6b6b;
+  border-radius: 0.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.5rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.375rem 0.5rem;
+  border-top: 1px solid #d0d0d0;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f2f2f2;
+}
+
+.cero td {
+  color: #4d4d4d;
+}
+
+.seleccionada {
+  background: #e3f1f7;
+  font-weight: 700;
+}
+
+.insuficiente {
+  background: #fde8e8;
+}
+
+.insuficiente .marca {
+  color: #a10000;
+}

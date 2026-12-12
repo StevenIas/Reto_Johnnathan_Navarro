@@ -1,5 +1,16 @@
 <header class="app-header">
   <h1>Usogarzas · Turnos de riego</h1>
+  @if (sesion.usuariosDePrueba.length > 0) {
+    <div class="sesion">
+      <label for="usuario">Usuario (sesión simulada)</label>
+      <select id="usuario" (change)="cambiarUsuario($event)">
+        <option value="">Elija su usuario</option>
+        @for (usuario of sesion.usuariosDePrueba; track usuario.usuarioId) {
+          <option [value]="usuario.usuarioId">{{ usuario.usuarioId }}</option>
+        }
+      </select>
+    </div>
+  }
 </header>
 <main id="contenido" class="app-main">
   <router-outlet />

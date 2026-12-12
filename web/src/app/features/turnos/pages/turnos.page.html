@@ -1,0 +1,155 @@
+@if (!sesion.sesion()) {
+  <p class="vacio">Elija su usuario para ver la disponibilidad de sus predios.</p>
+} @else {
+  <form class="pantalla" [formGroup]="form" (ngSubmit)="solicitar()" novalidate autocomplete="off">
+    <section class="seleccion" aria-labelledby="titulo-seleccion">
+      <h2 id="titulo-seleccion">1. Predio y día</h2>
+
+      <div class="campo">
+        <label for="predio">Predio</label>
+        <select id="predio" formControlName="predio">
+          @for (predio of sesion.sesion()!.predios; track predio) {
+            <option [value]="predio">{{ predio }}</option>
+          }
+        </select>
+      </div>
+
+      @if (store.semana(); as semana) {
+        <fieldset class="dias" [attr.aria-describedby]="error('dia') ? 'error-dia' : null">
+          <legend>Día de la semana abierta</legend>
+          @for (dia of semana.dias; track dia) {
+            <label class="dia">
+              <input type="radio" [id]="'dia-' + dia" formControlName="dia" [value]="dia" />
+              {{ etiquetaDia(dia) }}
+            </label>
+          }
+        </fieldset>
+        @if (error('dia'); as mensaje) {
+          <p id="error-dia" class="error">{{ mensaje }}</p>
+        }
+      } @else if (store.semanaCalculada()) {
+        <p class="vacio">No hay una semana abierta para solicitudes. La próxima se abre el lunes a las 06:00.</p>
+      }
+    </section>
+
+    <section class="disponibilidad" aria-labelledby="titulo-disponibilidad" [attr.aria-busy]="store.cargando()">
+      <h2 id="titulo-disponibilidad">2. Caudal que aún puede pedir</h2>
+
+      @if (store.cargando()) {
+        <p role="status">Cargando disponibilidad…</p>
+      }
+      @if (store.errorCarga(); as mensaje) {
+        <p class="error" role="alert">{{ mensaje }}</p>
+      }
+
+      @if (store.disponibilidad(); as d) {
+        <p class="volumen">
+          Volumen disponible del mes: <strong>{{ d.volumen_disponible_mes_m3 | numero }} m³</strong>
+        </p>
+
+        <app-franjas-dia
+          [franjas]="d.franjas"
+          [titulo]="'Disponibilidad del ' + etiquetaDia(d.fecha) + ' en ' + d.predio"
+          [horasSeleccionadas]="horasResaltadas()"
+          [caudalPedido]="form.controls.caudal_lps.value"
+        />
+
+        <h3>Sus turnos este día</h3>
+        @if (d.mis_turnos.length === 0) {
+          <p class="vacio">No tiene turnos este día.</p>
+        } @else {
+          <ul class="mis-turnos">
+            @for (turno of d.mis_turnos; track turno.id) {
+              <li>
+                {{ turno.inicio.slice(0, 10) }} {{ turno.inicio.slice(11, 16) }}–{{ turno.fin.slice(11, 16) }} ·
+                {{ turno.caudal_lps }} L/s · {{ turno.volumen_m3 | numero }} m³
+              </li>
+            }
+          </ul>
+        }
+      } @else if (!store.cargando() && !store.errorCarga() && store.semana()) {
+        <p class="vacio">Elija un día para ver la disponibilidad.</p>
+      }
+    </section>
+
+    <section class="turno" aria-labelledby="titulo-turno">
+      <h2 id="titulo-turno">3. Solicitar turno</h2>
+      <p class="ayuda">Todos los campos son obligatorios. Horas de Colombia.</p>
+
+      <div class="campo">
+        <label for="hora">Hora de inicio</label>
+        <select
+          id="hora"
+          formControlName="hora"
+          [attr.aria-invalid]="invalido('hora')"
+          [attr.aria-describedby]="error('hora') ? 'error-hora' : null"
+        >
+          <option [ngValue]="null" disabled>Elija la hora</option>
+          @for (h of horasDelDia; track h) {
+            <option [ngValue]="h">
+              {{ dosDigitos(h) }}:00{{ caudalLibreA(h) !== null ? ' · hasta ' + caudalLibreA(h) + ' L/s' : '' }}
+            </option>
+          }
+        </select>
+        @if (error('hora'); as mensaje) {
+          <p id="error-hora" class="error">{{ mensaje }}</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="horas">Horas de riego ({{ reglas.horasMinimas }} a {{ reglas.horasMaximas }})</label>
+        <input
+          id="horas"
+          type="number"
+          inputmode="numeric"
+          [min]="reglas.horasMinimas"
+          [max]="reglas.horasMaximas"
+          step="1"
+          formControlName="horas"
+          [attr.aria-invalid]="invalido('horas')"
+          [attr.aria-describedby]="error('horas') ? 'error-horas' : null"
+        />
+        @if (error('horas'); as mensaje) {
+          <p id="error-horas" class="error">{{ mensaje }}</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="caudal">Caudal en L/s (mínimo {{ reglas.caudalMinimoLps }})</label>
+        <input
+          id="caudal"
+          type="number"
+          inputmode="numeric"
+          [min]="reglas.caudalMinimoLps"
+          step="1"
+          formControlName="caudal_lps"
+          [attr.aria-invalid]="invalido('caudal_lps')"
+          [attr.aria-describedby]="error('caudal_lps') ? 'error-caudal' : null"
+        />
+        @if (error('caudal_lps'); as mensaje) {
+          <p id="error-caudal" class="error">{{ mensaje }}</p>
+        }
+      </div>
+
+      @if (volumenSolicitado(); as volumen) {
+        <p>Volumen de la solicitud: <strong>{{ volumen | numero }} m³</strong></p>
+      }
+      @for (aviso of avisos(); track aviso) {
+        <p class="advertencia">{{ aviso }}</p>
+      }
+
+      <button type="submit" class="principal" [disabled]="store.enviando() || !store.semana()">
+        {{ store.enviando() ? 'Enviando…' : 'Solicitar turno' }}
+      </button>
+    </section>
+
+    <section class="resultado" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado" class="solo-lector">Resultado de la solicitud</h2>
+      <div role="status" aria-live="polite">
+        @if (store.resultado(); as resultado) {
+          <app-resultado-solicitud [resultado]="resultado" (ajustar)="ajustar($event)" />
+        }
+      </div>
+    </section>
+  </form>
+}

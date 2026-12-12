@@ -102,6 +102,31 @@ public sealed class TurnosControllerTests : IDisposable
     }
 
     [Fact]
+    public async Task Get_Disponibilidad_NoSeGuardaEnCacheYSeComprime()
+    {
+        // Arrange
+        var cliente = _factory.ClienteDe("U-52");
+        cliente.DefaultRequestHeaders.AcceptEncoding.ParseAdd("br, gzip");
+
+        // Act
+        var respuesta = await cliente.GetAsync("/api/v1/predios/GA-0714/disponibilidad?fecha=2026-12-01");
+
+        // Assert
+        respuesta.Headers.CacheControl?.NoStore.ShouldBeTrue();
+        respuesta.Content.Headers.ContentEncoding.ShouldContain("br");
+    }
+
+    [Fact]
+    public async Task Post_Rechazado_NoSeGuardaEnCache()
+    {
+        var respuesta = await _factory.ClienteDe("U-12").PostAsJsonAsync("/api/v1/turnos",
+            Solicitud("GA-0716", "2026-12-01T16:00:00-05:00", 2, 50));
+
+        respuesta.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+        respuesta.Headers.CacheControl?.NoStore.ShouldBeTrue();
+    }
+
+    [Fact]
     public async Task Get_DisponibilidadDePredioAjeno_Devuelve403()
     {
         var respuesta = await _factory.ClienteDe("U-12").GetAsync("/api/v1/predios/GA-0716/disponibilidad?fecha=2026-12-01");

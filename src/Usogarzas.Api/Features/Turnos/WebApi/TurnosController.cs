@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Usogarzas.Api.Common.Errors;
+using Usogarzas.Api.Common.Http;
 using Usogarzas.Api.Common.Sesion;
 using Usogarzas.Api.Features.Turnos.Application.DTOs;
 using Usogarzas.Api.Features.Turnos.Application.Interfaces;
@@ -8,6 +9,7 @@ namespace Usogarzas.Api.Features.Turnos.WebApi;
 
 [ApiController]
 [Route("api/v1")]
+[SinCache]
 public sealed class TurnosController(ITurnosService servicio, ISesionUsuario sesion) : ControllerBase
 {
     [HttpPost("turnos")]

@@ -1,0 +1,43 @@
+.aviso {
+  border: 2px solid;
+  border-radius: 0.25rem;
+  padding: 0.75rem;
+}
+
+.aviso h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.exito {
+  border-color: #1d6b2f;
+  background: #eaf6ec;
+}
+
+.rechazo {
+  border-color: #a10000;
+  background: #fdf0f0;
+}
+
+.destacado {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: #0b4f6c;
+  border: 0;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}

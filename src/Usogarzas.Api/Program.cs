@@ -17,6 +17,7 @@ builder.Services.AddTurnosFeature();
 
 var app = builder.Build();
 
+app.UseResponseCompression();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 

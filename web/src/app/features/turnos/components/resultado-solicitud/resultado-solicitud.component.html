@@ -1,0 +1,51 @@
+@let r = resultado();
+@if (r.tipo === 'programado') {
+  <div class="aviso exito">
+    <h3>Turno programado</h3>
+    <p>
+      {{ r.turno.inicio.slice(0, 10) }}, de {{ hora(r.turno.inicio) }} a {{ hora(r.turno.fin) }},
+      {{ r.turno.caudal_lps }} L/s.
+    </p>
+    <p class="destacado">Volumen: {{ r.turno.volumen_m3 | numero }} m³</p>
+  </div>
+} @else if (r.tipo === 'rechazado') {
+  <div class="aviso rechazo">
+    <h3>El turno no se programó</h3>
+    <p>{{ r.rechazo.mensaje }}</p>
+
+    @if (cambios().length > 0) {
+      <p>Lo que cambió:</p>
+      <ul>
+        @for (franja of cambios(); track franja.hora) {
+          <li>
+            A las {{ franja.hora }} ahora puede pedir
+            {{ franja.caudal_libre_lps > 0 ? franja.caudal_libre_lps + ' L/s' : 'nada' }}
+            (usted pidió {{ r.solicitud.caudal_lps }} L/s).
+          </li>
+        }
+      </ul>
+    }
+
+    @if (r.rechazo.motivo === 'CUOTA') {
+      <p>
+        Le quedan {{ r.rechazo.disponibilidad.volumen_disponible_mes_m3 | numero }} m³ este mes;
+        la solicitud necesita {{ volumenPedido() | numero }} m³.
+      </p>
+    }
+
+    @if (ajustes().length > 0) {
+      <p>Puede ajustar su solicitud sin volver a escribirla:</p>
+      <div class="acciones">
+        @for (ajuste of ajustes(); track ajuste.etiqueta) {
+          <button type="button" (click)="ajustar.emit(ajuste.cambios)">{{ ajuste.etiqueta }}</button>
+        }
+      </div>
+    } @else {
+      <p>Elija otra hora o día en la tabla de disponibilidad.</p>
+    }
+  </div>
+} @else {
+  <div class="aviso rechazo">
+    <p>{{ r.mensaje }}</p>
+  </div>
+}

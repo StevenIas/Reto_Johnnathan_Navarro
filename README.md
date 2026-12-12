@@ -68,6 +68,14 @@ Invoke-RestMethod -Method Post http://localhost:5185/api/v1/turnos -Headers $h -
 
 En Development la base se crea con migraciones y se carga con los predios y los turnos T-1 a T-6 del enunciado. El reloj arranca en `2026-11-23T06:00-05:00` (`Negocio:AhoraSimulado`) para que la semana del 30 de noviembre esté abierta. Para empezar de cero, borre `src/Usogarzas.Api/usogarzas.db*`.
 
+## Pantalla (http://localhost:4200)
+
+1. Arriba, elija un **usuario (sesión simulada)**. La lista sale de `web/src/environments/environment.development.ts` y no existe en el build de producción. La sesión vive solo en memoria: al recargar la página se pierde.
+2. Elija el **predio** y el **día** de la semana abierta. La tabla muestra, hora por hora, el caudal que aún puede pedir.
+3. Llene hora de inicio, horas y caudal, y pulse **Solicitar turno**. Si la API rechaza la solicitud (409), la pantalla muestra qué cambió y ofrece un ajuste de un clic. Los demás datos de la solicitud se conservan.
+
+Las pruebas del cliente (Vitest) incluyen una revisión automática de accesibilidad con `axe-core` (WCAG 2.2 AA). La regla de contraste se desactiva porque jsdom no renderiza colores.
+
 ## Configuración
 
 - Cadena de conexión SQLite: `ConnectionStrings:Usogarzas` en `src/Usogarzas.Api/appsettings.json` (archivo local `usogarzas.db`, ignorado por Git).

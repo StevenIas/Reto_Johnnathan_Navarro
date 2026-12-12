@@ -1,0 +1,28 @@
+/* Base pensada para Android de gama baja a 360 px con texto del sistema al 200 %:
+   unidades rem, sin alturas fijas y sin desbordamiento horizontal. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+/* Foco visible para navegación con teclado (WCAG 2.4.7 / 2.4.11). */
+:focus-visible {
+  outline: 3px solid #0b4f6c;
+  outline-offset: 2px;
+}

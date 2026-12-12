@@ -1,0 +1,2 @@
+# Riesgos técnicos
+Un posible riesgo es la conectividad 3G del sistema, los usuarios se encuentran aislados por lo que la capacidad de internet es limitada, esto genera solicitus de duplicados al demorarse en guardar los datos en el sistema.

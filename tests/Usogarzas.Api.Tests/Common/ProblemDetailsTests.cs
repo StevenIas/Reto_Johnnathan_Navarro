@@ -2,12 +2,13 @@ using System.Net;
 
 namespace Usogarzas.Api.Tests.Common;
 
-public sealed class ProblemDetailsTests(UsogarzasApiFactory factory) : IClassFixture<UsogarzasApiFactory>
+public sealed class ProblemDetailsTests
 {
     [Fact]
     public async Task Get_RutaInexistente_Devuelve404ConProblemDetails()
     {
         // Arrange
+        using var factory = new UsogarzasApiFactory();
         var client = factory.CreateClient();
 
         // Act

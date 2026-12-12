@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using Usogarzas.Api.Domain;
 
 namespace Usogarzas.Api.Infrastructure.Persistence;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    // Los DbSet de las entidades del dominio se agregan en la Parte 1.
+    public DbSet<Predio> Predios => Set<Predio>();
+    public DbSet<Turno> Turnos => Set<Turno>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
